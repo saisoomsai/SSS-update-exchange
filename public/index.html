@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX // Global FX, Stocks, Bitcoin & Visitor Telemetry</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot live"></span>
+      <strong>APEX TERMINAL</strong>
+      <span class="badge">FX · STOCKS · BTC</span>
+    </div>
+    <div id="wsStatus" class="status-pill">Connecting Stream...</div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <div class="card-header">
+        <h2>Global Currency Exchange</h2>
+        <span id="fxDate" class="muted">Loading rates...</span>
+      </div>
+
+      <div class="converter-box">
+        <div class="row">
+          <label>Amount</label>
+          <input id="fxAmount" type="number" value="1000" min="0" step="any" />
+        </div>
+        <div class="row two-col">
+          <div>
+            <label>From</label>
+            <select id="fxFrom"></select>
+          </div>
+          <div>
+            <label>To</label>
+            <select id="fxTo"></select>
+          </div>
+        </div>
+        <div class="result-banner">
+          <span class="muted">Converted Value</span>
+          <strong id="fxResult">--</strong>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Currency</th>
+              <th>Rate (vs Base)</th>
+              <th>Converted</th>
+            </tr>
+          </thead>
+          <tbody id="fxTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Bitcoin & Crypto (Live WS)</h2>
+        <span class="muted">Binance Stream</span>
+      </div>
+      <div id="cryptoList" class="ticker-grid"></div>
+
+      <div class="card-header mt-lg">
+        <h2>Equities / Stocks</h2>
+        <span id="stockModeLabel" class="muted">Simulated / Finnhub WS</span>
+      </div>
+      <div id="stockList" class="ticker-grid"></div>
+    </section>
+
+    <section class="card wide">
+      <div class="card-header">
+        <div>
+          <h2>Visitor Telemetry & Trace Inspector</h2>
+          <p class="muted small">
+            Tracks IP, GeoIP location, browser/device metadata, referrer, and session actions.
+          </p>
+        </div>
+        <div class="auth-row">
+          <input id="adminTokenInput" type="password" placeholder="Admin Token" />
+          <button id="loadVisitorsBtn">Load Trace Log</button>
+        </div>
+      </div>
+
+      <div id="mySessionBox" class="session-strip"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Visitor ID</th>
+              <th>Event / Path</th>
+              <th>IP Address</th>
+              <th>Location & ISP</th>
+              <th>Device & Referrer</th>
+            </tr>
+          </thead>
+          <tbody id="visitorTableBody">
+            <tr>
+              <td colspan="6" class="muted center">
+                Enter your <code>ADMIN_TOKEN</code> above and click <strong>Load Trace Log</strong> to view recorded visitors.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
